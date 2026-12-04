@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>퇴직연금 채용 바로가기</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#14233a">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="퇴직연금 채용">
+<style>
+:root{--ink:#14233a;--sub:#5b6778;--paper:#f7f8fa;--line:#dde2ea;--accent:#0b6e6e;--warn:#b4452a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header,nav,main{max-width:640px;margin:auto}
+header{padding:20px 18px 8px}
+h1{font-size:22px;margin:0}
+.upd{color:var(--ink);font-size:14px;font-weight:600;margin:4px 0 0}
+.count{color:var(--sub);font-size:13px;padding-top:12px}
+.banner{background:#fff4e5;color:#7a4a00;padding:8px 18px;font-size:13px;text-align:center}
+nav{display:flex;margin-top:8px;border-bottom:1px solid var(--line)}
+nav button{flex:1;padding:12px 4px;font:inherit;font-size:15px;font-weight:600;background:none;border:0;border-bottom:3px solid transparent;color:var(--sub)}
+nav button[aria-selected=true]{color:var(--accent);border-color:var(--accent)}
+main{padding:0 18px 40px}
+ol,ul{list-style:none;margin:0;padding:0}
+li{padding:14px 0;border-bottom:1px solid var(--line)}
+a{color:inherit;text-decoration:none;font-weight:600}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.meta{color:var(--sub);font-size:13px;margin-top:2px}
+.meta span{margin-right:10px}
+.tag{font-size:12px;font-weight:700;color:var(--accent);margin-right:6px}
+.tag.end{color:var(--sub)}.tag.soon{color:var(--warn)}
+.hint{color:var(--sub);font-size:13px;margin:4px 0 0}
+details{margin-top:8px;font-size:14px}summary{color:var(--accent);cursor:pointer}
+.sub{padding:6px 0 0 4px;font-size:14px}
+.empty,.foot{color:var(--sub);font-size:14px;padding-top:16px}
+
+.hint{color:var(--sub);font-size:13px;margin:4px 0 0}
+.box{padding:16px 0 4px;border-bottom:1px solid var(--line)}
+input{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+h2{font-size:17px;margin:0}
+.sites{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+.sites a,.sites span{font-size:14px;font-weight:600;padding:11px 16px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);background:#fff}
+.sites span{border-color:var(--line);color:var(--sub);font-weight:500}
+.sec{color:var(--sub);font-size:13px;font-weight:600;padding-top:20px}
+</style></head><body>
+<header><h1>퇴직연금 채용 바로가기</h1><p class="hint">검색어를 고르면 채용사이트의 검색 결과가 새 창으로 열립니다.</p></header>
+<main>
+<div class="box"><input id="q" type="search" placeholder="검색어 직접 입력 (예: 퇴직연금 영업)" autocomplete="off" aria-label="검색어 직접 입력"><div class="sites" id="custom"></div></div>
+<div class="sec">자주 쓰는 검색어</div>
+<ul id="list"></ul>
+<div class="sec">공공기관·기타 채용 (사이트 첫 화면에서 직접 검색)</div>
+<div class="sites" id="etc"></div>
+</main>
+<script>
+// ▼ 검색어와 사이트는 여기만 고치면 됩니다
+const KEYWORDS=['퇴직연금','퇴직연금 영업','연금영업','DC IRP','퇴직연금 운용','연금사업','기금형 퇴직연금'];
+const SITES=[
+ {n:'사람인',u:q=>'https://www.saramin.co.kr/zf_user/search/recruit?searchword='+q},
+ {n:'잡코리아',u:q=>'https://www.jobkorea.co.kr/Search/?stext='+q},
+ {n:'원티드',u:q=>'https://www.wanted.co.kr/search?query='+q+'&tab=position'},
+ {n:'링크드인',u:q=>'https://www.linkedin.com/jobs/search/?keywords='+q+'&location=South%20Korea'}];
+const ETC=[{n:'잡알리오 (공공기관 채용)',u:'https://job.alio.go.kr/'},{n:'고용24 채용정보',u:'https://www.work24.go.kr/'}];
+// ▲
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const a=(u,x)=>{const e=el('a',null,x);e.href=u;e.target='_blank';e.rel='noopener';return e};
+const urls=q=>SITES.map(s=>a(s.u(encodeURIComponent(q)),s.n));
+function custom(){const c=$('#custom');c.replaceChildren();const q=$('#q').value.trim();
+  if(q)urls(q).forEach(x=>c.append(x));else c.append(el('span',null,'검색어를 입력하면 사이트 버튼이 활성화됩니다'))}
+$('#q').addEventListener('input',custom);custom();
+KEYWORDS.forEach(k=>{const li=el('li');li.append(el('h2',null,k));const d=el('div','sites');urls(k).forEach(x=>d.append(x));li.append(d);$('#list').append(li)});
+ETC.forEach(s=>$('#etc').append(a(s.u,s.n)));
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
